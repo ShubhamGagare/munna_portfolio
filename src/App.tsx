@@ -13,6 +13,7 @@ import ParentPayOverview from "@/pages/ParentPayOverview";
 import AICaseStudy from "@/pages/AICaseStudy";
 import ConstructionERP from "@/pages/ConstructionERP";
 import TechDiveHub from "@/pages/TechDiveHub";
+import WorkNote from "@/pages/WorkNote";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/work/:slug" element={<AICaseStudy />} />
           <Route path="/work/construction-erp" element={<ConstructionERP />} />
           <Route path="/work/techdivehub" element={<TechDiveHub />} />
+          <Route path="/notes/:slug" element={<WorkNote />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

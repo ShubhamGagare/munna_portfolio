@@ -6,6 +6,7 @@ import { Card } from "@/components/handcraft/card";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import ModeSwitch from "@/components/ModeSwitch";
 import SelectedWork from "@/components/SelectedWork";
+import CurrentWork from "@/components/CurrentWork";
 import { usePortfolioMode } from "@/hooks/use-portfolio-mode";
 import { certification, copy, engineeringProjects, experience, skillGroups } from "@/data/portfolio";
 
@@ -20,7 +21,7 @@ export default function Index() {
       <header className="portfolio-header">
         <div className="page-width header-inner">
           <a className="wordmark" href="#" aria-label="Shubham Gagare, back to top"><span className="monogram">sg.</span><span className="wordmark-name">Shubham Gagare<span>Engineer & product builder</span></span></a>
-          <nav className="desktop-nav" aria-label="Main navigation"><a href="#recent-work-section">Work</a><a href="#experience">Experience</a><a href="#certification">Credentials</a><a href="#contact-section">Say hello <ArrowUpRight size={14} /></a></nav>
+          <nav className="desktop-nav" aria-label="Main navigation"><a href="#recent-work-section">Work</a><a href="#current-work">Now</a><a href="#experience">Experience</a><a href="#certification">Credentials</a><a href="#contact-section">Say hello <ArrowUpRight size={14} /></a></nav>
           <ModeSwitch mode={mode} onChange={setMode} />
         </div>
       </header>
@@ -33,7 +34,7 @@ export default function Index() {
             <h1 id="hero-heading">{text.hero}<br /><span className="ink-underline">{text.heroAccent}</span></h1>
             <p className="hero-intro">{text.intro}</p>
             <div className="hero-actions"><Button asChild className="sketch-action primary-action" size="lg"><a href="#recent-work-section">{text.workCta}<ArrowDown size={17} /></a></Button><a className="text-link" href="#contact-section">{text.contactCta}<ArrowUpRight size={17} /></a></div>
-            <p className="hero-meta"><strong>7+ years</strong><span aria-hidden="true">/</span> Full-Stack Engineer & Product Builder</p>
+            <p className="hero-meta"><strong>7+ years</strong><span aria-hidden="true">/</span> <Link to="/notes/ai-harness">Currently working on an AI delivery harness <ArrowUpRight size={13} className="inline-block" /></Link></p>
           </div>
           <div className="hero-portrait">
             <span className="portrait-tape" aria-hidden="true" />
@@ -48,6 +49,7 @@ export default function Index() {
         <div className="page-width"><a href="#certification" className="credential-ribbon"><Award size={24} /><span><strong>Microsoft Certified</strong><span>Azure AI Apps and Agents Developer Associate</span></span><span className="ribbon-link">View credential <ArrowUpRight size={16} /></span></a></div>
 
         <SelectedWork mode={mode} />
+        <CurrentWork mode={mode} />
 
         <section className="library-section section-space" id="handcraft-ui" aria-labelledby="library-heading">
           <div className="page-width library-grid">
@@ -113,7 +115,7 @@ export default function Index() {
           <p className="world-caption handwritten">{mode === "munna" ? "Build. Design. Seekho. Phir se." : "Build. Design. Ship. Learn. Repeat."}</p>
         </section>
 
-        <section id="contact-section" className="contact-section section-space"><div className="page-width contact-inner"><div><p className="eyebrow">NEXT / SOMETHING WE BUILD TOGETHER</p><h2>{text.contact}</h2><p>{text.contactText}</p><Button asChild className="sketch-action primary-action" size="lg"><a href="mailto:shubhamgagare1997@gmail.com"><Mail size={18} />{text.contactCta}<ArrowUpRight size={17} /></a></Button></div><div className="contact-links"><a href="https://www.linkedin.com/in/shubham-gagare-543a05160/" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} /></a><a href="https://github.com/ShubhamGagare" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={16} /></a><a href="/Shubham_Gagare_SeniorEngineer.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> PDF résumé <ArrowUpRight size={16} /></a></div></div></section>
+        <section id="contact-section" className="contact-section section-space"><div className="page-width contact-inner"><div><p className="eyebrow">NEXT / SOMETHING WE BUILD TOGETHER</p><h2>{text.contact}</h2><p>{text.contactText}</p><Button asChild className="sketch-action primary-action" size="lg"><a href="mailto:shubhamgagare1997@gmail.com"><Mail size={18} />{text.contactCta}<ArrowUpRight size={17} /></a></Button></div><div className="contact-links"><a href="https://www.linkedin.com/in/shubham-gagare-543a05160/" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} /></a><a href="https://github.com/ShubhamGagare" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={16} /></a><a href="/Shubham_Gagare_4_Page_Resume.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> Detailed resume (4 pages) <ArrowUpRight size={16} /></a><a href="/Shubham_Gagare_SeniorEngineer.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> Short resume (2 pages) <ArrowUpRight size={16} /></a></div></div></section>
       </main>
       <footer className="portfolio-footer page-width"><p>{text.footer}<span>© {new Date().getFullYear()} Shubham Gagare</span></p><a href="#handcraft-ui"><Check size={14} /> HandCraftUI components, made by me.</a><a href="#" className="back-top">Back to top ↑</a></footer>
     </div>

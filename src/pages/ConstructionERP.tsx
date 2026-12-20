@@ -31,7 +31,7 @@ export default function ConstructionERP() {
           <p className="eyebrow">{text.eyebrow}</p>
           <h1>Construction & Real Estate ERP</h1>
           <p className="case-intro">{text.intro}</p>
-          <p className="case-role">Planning & quotations · Client-facing delivery · Full-stack engineering · Multi-team coordination</p>
+          <p className="case-role">Planning & quotations · Client-facing delivery · Full-stack engineering · Selected modules delivered</p>
           <div className="tag-list"><span>Frappe workflows</span><span>Web frontend</span><span>Device integrations</span><span>Design systems</span></div>
         </div>
         <figure className="case-workflow"><figcaption>{mode === "munna" ? "Pehli meeting se site ke workflow tak" : mode === "bro" ? "From the first conversation to the working system" : "End-to-end delivery scope"}</figcaption><ol>{["Understand site needs", "Plan & quote", "Coordinate teams", "Build & integrate", "Deliver & refine"].map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol></figure>

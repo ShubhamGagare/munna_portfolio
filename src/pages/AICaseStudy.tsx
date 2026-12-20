@@ -27,7 +27,7 @@ export default function AICaseStudy() {
   if (!project) return <NotFound />;
   const nextProject = aiCaseStudies.find((study) => study.slug !== project.slug)!;
   const isKnowledge = project.slug === "enterprise-ai-platform";
-  const introduction = mode === "professional" ? project.subtitle : mode === "bro" ? isKnowledge ? "Bringing documents, agents, and trustworthy answers into one shared workspace." : "Helping a message and a receipt become a clear next step." : isKnowledge ? "Knowledge, documents aur AI agents — sab ek jagah, taaki har answer samajh aaye." : "Ek message, ek receipt, aur aage ka clear raasta. Member aur admin, dono ke liye.";
+  const introduction = mode === "professional" ? project.subtitle : mode === "bro" ? isKnowledge ? "Bringing documents, agents, and trustworthy answers into one shared workspace." : "Helping members get answers by text while protecting private account details." : isKnowledge ? "Knowledge, documents aur AI agents — sab ek jagah, taaki har answer samajh aaye." : "Ek SMS se sawaal ka jawaab. Account ki details ke liye secure sign-in.";
 
   return (
     <div className="portfolio-shell" data-tone={mode}>
