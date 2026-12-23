@@ -210,3 +210,29 @@ button.wm-logo-art:hover{border-color:#65795d}
 .wm-ritika-lockup{height:63px;width:auto}
 @media(max-width:960px){.wm-ritika-emblem{height:67px}.wm-ritika-lockup{height:51px}}
 @media(max-width:760px){.wm-logo-art.wm-ritika-art{padding:8px;gap:3px}.wm-ritika-emblem{height:66px}.wm-ritika-lockup{height:48px}}
+
+/* Quiet work-context marks and a realistic career-duration note. */
+.wm-project{overflow:visible}
+.wm-project:focus-visible,.wm-project:hover{z-index:6}
+.wm-origin{display:inline-flex;align-items:center;gap:5px;position:relative;margin:8px 3px 0;color:#53564b;max-width:100%;vertical-align:middle}
+.wm-origin-mark{display:grid;place-items:center;flex:none;width:23px;height:23px;padding:3px;background:#fff;border:1px solid #c2c3b5;border-radius:50%;font:700 9px/1 "DM Sans",sans-serif;color:#596450}
+.wm-origin-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.wm-origin-mark[data-company="kforce"]{color:#3d5369;background:#edf2f6;border-color:#b9cbd7}
+.wm-origin-short{font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.wm-origin-tooltip{position:absolute;bottom:calc(100% + 7px);left:0;z-index:10;min-width:100px;max-width:155px;width:max-content;padding:6px 9px;border-radius:6px;color:#fff;background:#343a31;box-shadow:0 3px 8px #1e211e25;font-size:11px;font-weight:500;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .12s}
+@media(hover:hover){.wm-origin:hover .wm-origin-tooltip{opacity:1}}
+.wm-project:focus-visible .wm-origin-tooltip{opacity:1}
+.wm-dialog-origin{display:flex;align-items:center;gap:9px;margin:15px 0 22px;font-size:13px;color:#545b50}
+.wm-dialog-origin .wm-origin-mark{width:28px;height:28px}
+.wm-career-count{display:inline-flex;vertical-align:middle;flex-direction:column;gap:2px;margin:17px 0 0 20px;color:var(--muted);font-size:11px;line-height:1.35;text-align:left}
+.wm-career-count strong{font:600 14px/1.15 "DM Sans",sans-serif;color:var(--tone-accent);white-space:nowrap}
+.wm-career-count small{font-size:10px}
+@media(max-width:760px){.wm-career-count{display:flex;margin:12px 0 0}.wm-origin{gap:4px;margin-top:6px}.wm-origin-short{font-size:9px}.wm-origin-mark{width:20px;height:20px;font-size:8px}.wm-origin-tooltip{max-width:110px;min-width:0}}
+@media(prefers-reduced-motion:reduce){.wm-origin-tooltip{transition:none}}
+/* Tinted paper leaves: each branch shares its own muted visual family. */
+.wm-group .wm-project{background:color-mix(in srgb,var(--branch-color) 9%,#fffef8);border-color:color-mix(in srgb,var(--branch-color) 42%,#e2e0d5);box-shadow:3px 4px 0 color-mix(in srgb,var(--branch-color) 19%,#f0ede3)}
+.wm-group .wm-project:nth-child(3n+2){background:color-mix(in srgb,var(--branch-color) 15%,#fffef8)}
+.wm-group .wm-project:nth-child(3n){background:color-mix(in srgb,var(--branch-color) 5%,#fffef8)}
+.wm-group .wm-project:hover{border-color:var(--branch-color);box-shadow:5px 7px 0 color-mix(in srgb,var(--branch-color) 26%,#f0ede3)}
+.wm-group .wm-project:focus-visible{outline:2px solid var(--branch-color);outline-offset:3px}
+.wm-project-label,.wm-origin-short{color:#474b42}

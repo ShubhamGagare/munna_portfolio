@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowDown, ArrowUpRight, BookOpen, Brain, Code2, Download, Github, Linkedin, Mail, Maximize2, Minimize2, PenTool, Sparkles, X } from "lucide-react";
@@ -10,8 +10,41 @@ import { usePortfolioMode } from "@/hooks/use-portfolio-mode";
 import "./work-map.css";
 import { ProjectIllustration, RouteLandmark, WorkRoute } from "./WorkMapIllustrations";
 
+const origins = {
+  kforce: {name: "Kforce", short: "Kforce", mark: "KF"},
+  siyara: {name: "Siyaratech Innovations", short: "Siyaratech", mark: "SI", image: "/work-map-art/siyara-reference-mark.webp"},
+  parentpay: {name: "ParentPay Group", short: "ParentPay", mark: "PP", image: "/parentpay.png"},
+  volante: {name: "Volante Technologies", short: "Volante", mark: "VT", image: "/vol-logo.png"},
+  independent: {name: "Independent project", short: "Independent", mark: "SG"},
+  public: {name: "Personal / public repository", short: "Public repo", mark: "GH"},
+  client: {name: "Client design work; employer not documented", short: "Client work", mark: "C"},
+  unconfirmed: {name: "Work context not confirmed", short: "Unconfirmed", mark: "?"},
+} satisfies Record<string, {name: string; short: string; mark: string; image?: string}>;
+type OriginKey = keyof typeof origins;
+const noteOrigins: Record<string, OriginKey> = {
+  "ai-harness": "kforce", "web-accessibility": "kforce", "requirements-to-stories": "kforce",
+  bhai: "independent", curio: "independent", "weave-atlas": "independent",
+  "ritika-travel": "independent", "a2-physiocare": "client",
+};
+const engineeringOrigins: Record<string, OriginKey> = {
+  "Construction & Real Estate ERP": "siyara", "CRM & Dynamic Form Engine": "siyara",
+  "TechDiveHub AI": "siyara", "AI Sales Agent": "siyara", "AI WhatsApp Commerce": "siyara",
+  Consortium: "siyara",
+};
+
+export function careerElapsed(now = new Date()) {
+  const months = Math.max(0, (now.getFullYear() - 2019) * 12 + now.getMonth() - 2 - (now.getDate() < 5 ? 1 : 0));
+  return { years: Math.floor(months / 12), months: months % 12 };
+}
+
+function OriginMark({origin}: {origin: OriginKey}) {
+  const item: {name: string; short: string; mark: string; image?: string} = origins[origin];
+  return <span className="wm-origin-mark" data-company={origin} aria-hidden="true">{item.image ? <img src={item.image} alt="" loading="lazy"/> : item.mark}</span>;
+}
+
 type Project = {
   title: string;
+  origin?: OriginKey;
   label: string;
   status?: string;
   summary: string;
@@ -26,93 +59,93 @@ type Project = {
 
 const note = (slug: string): Project => {
   const data = currentWork.find(item => item.slug === slug)!;
-  return { title: data.title, label: data.area, status: data.status, summary: data.summary,
+  return { title: data.title, origin: noteOrigins[slug] ?? "unconfirmed", label: data.area, status: data.status, summary: data.summary,
     detail: data.detail.map(([heading, text]) => ({ heading, text })), tags: data.tags,
     steps: data.steps, url: "/notes/" + slug };
 };
 const ai = (slug: string): Project => {
   const data = aiCaseStudies.find(item => item.slug === slug)!;
-  return { title: data.title, label: "Kforce / Applied AI", summary: data.summary,
+  return { title: data.title, origin: "kforce", label: "Kforce / Applied AI", summary: data.summary,
     detail: data.sections.map(section => ({ heading: section.title, text: [...section.paragraphs, ...(section.items ?? [])].join(" ") })),
     tags: data.tags, steps: data.steps, url: "/work/" + slug };
 };
 const engineering = (title: string): Project => {
   const data = engineeringProjects.find(item => item.title === title)!;
-  return { title: data.title, label: data.category, status: data.status,
+  return { title: data.title, origin: engineeringOrigins[title] ?? "unconfirmed", label: data.category, status: data.status,
     summary: data.description, detail: [{heading: "Product context", text: data.description}, {heading: "Stack", text: data.tech}],
     tags: data.tech.split(" / "), url: data.link || undefined, external: data.link.startsWith("https://") };
 };
 const design: Project[] = [
-  {title: "SIMS Take Register", label: "ParentPay / School operations", summary: "Research and design for a modern school attendance workflow, including meal choices and UK attendance codes.", detail: [{heading: "Contribution", text: "Designed attendance workflows with UK school staff, product and engineering teams."}, {heading: "Recognition", text: "Best Team Award in 2023 for Take Register delivery."}], tags: ["Research", "Interaction design"], image: "/take-register.png", imageAlt: "Take Register project interface", url: "/take-register"},
-  {title: "Fire Register", label: "ParentPay / School safety", summary: "A digital fire register experience to help staff take attendance during evacuation and review missing pupils.", detail: [{heading: "Design problem", text: "A paper-based evacuation register makes it hard to coordinate attendance and identify missing pupils in a timely way."}], tags: ["User research", "Product design"], image: "/fire.png", imageAlt: "Fire Register project visual", url: "/fire-register"},
-  {title: "Big Market", label: "Grocery experience redesign", summary: "Redesigned a local grocery shopping experience around product variety, shopping convenience and delivery.", detail: [{heading: "Design challenge", text: "The growing platform had become complex to navigate; the redesign addressed the experience of finding and ordering groceries."}], image: "/bm-portfolio.png", imageAlt: "Big Market portfolio visual", url: "/big-market"},
+  {title: "SIMS Take Register", origin: "parentpay", label: "ParentPay / School operations", summary: "Research and design for a modern school attendance workflow, including meal choices and UK attendance codes.", detail: [{heading: "Contribution", text: "Designed attendance workflows with UK school staff, product and engineering teams."}, {heading: "Recognition", text: "Best Team Award in 2023 for Take Register delivery."}], tags: ["Research", "Interaction design"], image: "/take-register.png", imageAlt: "Take Register project interface", url: "/take-register"},
+  {title: "Fire Register", origin: "parentpay", label: "ParentPay / School safety", summary: "A digital fire register experience to help staff take attendance during evacuation and review missing pupils.", detail: [{heading: "Design problem", text: "A paper-based evacuation register makes it hard to coordinate attendance and identify missing pupils in a timely way."}], tags: ["User research", "Product design"], image: "/fire.png", imageAlt: "Fire Register project visual", url: "/fire-register"},
+  {title: "Big Market", origin: "client", label: "Grocery experience redesign", summary: "Redesigned a local grocery shopping experience around product variety, shopping convenience and delivery.", detail: [{heading: "Design challenge", text: "The growing platform had become complex to navigate; the redesign addressed the experience of finding and ordering groceries."}], image: "/bm-portfolio.png", imageAlt: "Big Market portfolio visual", url: "/big-market"},
   note("web-accessibility"),
 ];
-const volante: Project = {title: "VolPay Test Suite", label: "Volante / Enterprise payments", summary: "Enterprise Java and AngularJS development, with automation tools reducing tester effort.", detail: [{heading: "Engineering contribution", text: "Built AngularJS interfaces and Java services across VolPay releases."}, {heading: "Impact", text: "Designed automation tools that reduced tester effort by approximately 40%, as documented in the existing portfolio."}], tags: ["Java", "AngularJS", "QA automation"], image: "/testsuite.png", imageAlt: "VolPay test suite project visual", url: "/volpay-testsuite"};
+const volante: Project = {title: "VolPay Test Suite", origin: "volante", label: "Volante / Enterprise payments", summary: "Enterprise Java and AngularJS development, with automation tools reducing tester effort.", detail: [{heading: "Engineering contribution", text: "Built AngularJS interfaces and Java services across VolPay releases."}, {heading: "Impact", text: "Designed automation tools that reduced tester effort by approximately 40%, as documented in the existing portfolio."}], tags: ["Java", "AngularJS", "QA automation"], image: "/testsuite.png", imageAlt: "VolPay test suite project visual", url: "/volpay-testsuite"};
 const visual: Project[] = [
-  {title: "HandCraftUI", label: "Design system / React library", summary: "A handmade visual language for reusable React components: code with the character of a sketchbook.", detail: [{heading: "The idea", text: "I created HandCraftUI, a reusable React component library with a hand-drawn visual language. Its card and button components appear in my portfolio."}], tags: ["React","TypeScript","Design systems"], url: "https://www.npmjs.com/package/handcraft-ui", external: true},
-  {title: "My little world", label: "Personal illustration", summary: "An illustrated view of my interests in engineering, design, learning and life outside work.", detail: [{heading: "Beyond work", text: "The existing portfolio illustration connects the person, projects and interests behind the work. Explore the full artwork here."}], image: "/images/shubham-world.png", imageAlt: "Illustrated personal workspace"},
-  {title: "SG personal mark", label: "Personal identity", summary: "One of the personal logo assets from my existing portfolio.", detail: [{heading: "Mark", text: "An existing personal monogram used in the portfolio assets. This is a personal identity study, not a client branding case study."}], image: "/SG-logo-2.png", imageAlt: "SG monogram"},
+  {title: "HandCraftUI", origin: "independent", label: "Design system / React library", summary: "A handmade visual language for reusable React components: code with the character of a sketchbook.", detail: [{heading: "The idea", text: "I created HandCraftUI, a reusable React component library with a hand-drawn visual language. Its card and button components appear in my portfolio."}], tags: ["React","TypeScript","Design systems"], url: "https://www.npmjs.com/package/handcraft-ui", external: true},
+  {title: "My little world", origin: "independent", label: "Personal illustration", summary: "An illustrated view of my interests in engineering, design, learning and life outside work.", detail: [{heading: "Beyond work", text: "The existing portfolio illustration connects the person, projects and interests behind the work. Explore the full artwork here."}], image: "/images/shubham-world.png", imageAlt: "Illustrated personal workspace"},
+  {title: "SG personal mark", origin: "independent", label: "Personal identity", summary: "One of the personal logo assets from my existing portfolio.", detail: [{heading: "Mark", text: "An existing personal monogram used in the portfolio assets. This is a personal identity study, not a client branding case study."}], image: "/SG-logo-2.png", imageAlt: "SG monogram"},
 ];
 
 /* Selected real local projects and original, public repository experiments.
    Metadata-only or template-only repositories are not presented as complete products. */
 const launcher: Project = {
-  title:"Chivoo Launcher",label:"Independent / Android",status:"On-device pilot",
+  title:"Chivoo Launcher",origin:"independent",label:"Independent / Android",status:"On-device pilot",
   summary:"An intention-first Android launcher that makes goals, conversations and intentional app access the home experience.",
   detail:[{heading:"What I built",text:"A native Home launcher with a scrolling intention wheel, haptic navigation, local memory and an on-device conversation surface. The latest pilot runs on my Galaxy S25."},{heading:"On-device direction",text:"Gemini Nano, local model support and on-device voice are integrated into an offline-first experience. Model availability and voice languages depend on the phone."},{heading:"Boundary",text:"This is a local prototype. Operator Lab is separate; the launcher does not claim unrestricted mobile control."}],
   tags:["Android","On-device AI","Product engineering"]
 };
 const operator: Project = {
-  title:"Chivoo Operator Lab",label:"Independent / Agent systems",status:"Controlled lab prototype",
+  title:"Chivoo Operator Lab",origin:"independent",label:"Independent / Agent systems",status:"Controlled lab prototype",
   summary:"Exploring a permission-conscious offline Android agent harness for understanding screens and taking bounded actions.",
   detail:[{heading:"Architecture",text:"Separate Android app with policy, domain, orchestration, skill, model and voice modules. Local-model and controlled test fixtures explore how an agent might reason about and operate a device."},{heading:"Current scope",text:"A lab prototype for limited, validated actions. Full arbitrary app control and persistent autonomous operation are not claimed."}],
   tags:["Android","Agent harness","Offline models","Verification"]
 };
 const lifeos: Project = {
-  title:"Life OS",label:"Independent / Personal decision tools",status:"Local-first MVP",
+  title:"Life OS",origin:"independent",label:"Independent / Personal decision tools",status:"Local-first MVP",
   summary:"A local-first Android and web assistant that recommends what to do next using energy, time, priority and deadlines.",
   detail:[{heading:"Implemented scope",text:"Today, Tasks, Calendar, Knowledge and review screens, with local persistence and a deterministic recommendation engine that exposes why it made a recommendation."},{heading:"Knowledge",text:"Local retrieval embeddings, tags, attachments and links between tasks and projects. The MVP is not a public deployment."}],
   tags:["Local-first","Android","SQLite","Retrieval"]
 };
 const tourDesk: Project = {
-  title:"Ritika Tour Desk",label:"Independent / Business tools",status:"Local v2 build",
+  title:"Ritika Tour Desk",origin:"independent",label:"Independent / Business tools",status:"Local v2 build",
   summary:"A tour planning workspace for package pricing, routes, hotels, documents and offline import/export.",
   detail:[{heading:"Implemented scope",text:"React/Vite tour operations planner with package calculations, route planning and document workflows. The code supports private Supabase-based account sync and local backup import/export."},{heading:"Status",text:"Delivery and local validation work; hosted operation is not claimed."}],
   tags:["React","Supabase","Business workflows"]
 };
 const matrimony: Project = {
-  title:"Marathi Matrimony",label:"Independent / Web application",status:"Local project",
+  title:"Marathi Matrimony",origin:"independent",label:"Independent / Web application",status:"Local project",
   summary:"A Marathi matrimony website with profile management, structured filters and WhatsApp sharing.",
   detail:[{heading:"Architecture",text:"Next.js, TypeScript, Prisma and shadcn/ui. The project README describes profile management, filtering and profile-sharing workflows; production usage is not claimed."}],
   tags:["Next.js","TypeScript","Prisma"]
 };
 const coding: Project = {
-  title:"Coding Mastery",label:"Independent / Learning tools",status:"Learning repository",
+  title:"Coding Mastery",origin:"independent",label:"Independent / Learning tools",status:"Learning repository",
   summary:"A structured engineering learning system organized into study paths and system-building concepts.",
   detail:[{heading:"Purpose",text:"My coding learning repository groups exercises and modules so I can follow concepts from implementation into the system behind them. It is a learning resource, not a deployed service."}],
   tags:["Engineering fundamentals","Learning"]
 };
 const eduTrack:Project={
-  title:"EduTrack",label:"Public repository / Education",status:"Public exploration",
+  title:"EduTrack",origin:"public",label:"Public repository / Education",status:"Public exploration",
   summary:"A SIMS-inspired AI-based school information management exploration.",
   detail:[{heading:"Repository",text:"The original public repository describes a school information system inspired by SIMS, with an AI focus. It is a TypeScript repository and is presented as an exploration, not a production product."}],
   tags:["TypeScript","Education","Applied AI"],url:"https://github.com/ShubhamGagare/EduTrack",external:true
 };
 const intelliToggle:Project={
-  title:"IntelliToggle",label:"Public repository / Frontend",status:"Frontend assignment",
+  title:"IntelliToggle",origin:"public",label:"Public repository / Frontend",status:"Frontend assignment",
   summary:"A frontend implementation and interface consistency exercise, with notes on pixel alignment and component spacing.",
   detail:[{heading:"Repository",text:"The public README identifies it as a frontend assignment and discusses spacing, button sizing and more consistent interactive UI. GitHub lists Vue as the primary language."}],
   tags:["Vue","UI engineering"],url:"https://github.com/ShubhamGagare/intellitoggle",external:true
 };
 const bank:Project={
-  title:"Bank Dashboard",label:"Public repository / Financial UI",status:"Frontend assignment",
+  title:"Bank Dashboard",origin:"public",label:"Public repository / Financial UI",status:"Frontend assignment",
   summary:"A React/TypeScript dashboard exercise focused on component architecture and a maintainable frontend.",
   detail:[{heading:"Repository",text:"The public README discusses reusable components, React state management and API architecture. This is an assignment, not evidence of a deployed banking system."}],
   tags:["React","TypeScript","UI architecture"],url:"https://github.com/ShubhamGagare/bank-dashboard",external:true
 };
 const payments:Project={
-  title:"Payment MERN",label:"Public repository / Payment learning",status:"Learning prototype",
+  title:"Payment MERN",origin:"public",label:"Public repository / Payment learning",status:"Learning prototype",
   summary:"A basic Paytm-inspired payments learning repository; not a real payment service.",
   detail:[{heading:"Repository",text:"The public README explicitly describes building a basic version of Paytm. The repository is an engineering learning exercise, not a production payment integration."}],
   tags:["JavaScript","Payments exploration"],url:"https://github.com/ShubhamGagare/payment-MERN",external:true
@@ -138,16 +171,20 @@ function ProjectThumb({project}: {project:Project}) {
 }
 
 function WorkCard({project, onOpen}: {project:Project; onOpen:() => void}) {
-  return <button type="button" className="wm-project" onClick={onOpen} aria-label={`Explore ${project.title}`}>
+  const origin = project.origin ?? "unconfirmed";
+  const tooltipId = useId();
+  return <button type="button" className="wm-project" onClick={onOpen} aria-label={`Explore ${project.title}`} aria-describedby={tooltipId}>
     <ProjectThumb project={project} />
     <div className="wm-project-info"><span className="wm-project-title">{project.title}</span><ArrowUpRight aria-hidden="true" size={15}/></div>
     <span className="wm-project-label">{project.status || project.label}</span>
+    <span className="wm-origin" data-origin={origin}><OriginMark origin={origin}/><span className="wm-origin-short" aria-hidden="true">{origins[origin].short}</span><span id={tooltipId} className="wm-origin-tooltip" role="tooltip">{origins[origin].name}</span></span>
   </button>;
 }
 
 export default function WorkMap() {
   const [mode, setMode] = usePortfolioMode();
   const text = copy[mode];
+  const career = careerElapsed();
   const [selected, setSelected] = useState<Project | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [allGroups, setAllGroups] = useState<string[]>([]);
@@ -170,7 +207,7 @@ export default function WorkMap() {
           <p className="wm-greeting">{text.hello}</p><h1>{text.hero}<br/><em>{text.heroAccent}</em></h1>
           <p className="wm-hero-copy">{text.intro}</p>
           <a className="wm-hero-link" href="#work-map">{text.workCta} <ArrowDown size={18}/></a>
-          <span className="wm-margin-note">7+ years of building.</span>
+          <span className="wm-career-count" aria-label={`${career.years} years and ${career.months} months since starting my career on 5 March 2019`}><strong>{career.years} years {career.months} months</strong><small>Since March 2019</small></span>
         </div>
         <figure className="wm-portrait">
           <div className="wm-photo"><img src="/images/shubham-portrait.jpeg" alt="Shubham Gagare" width={931} height={1153}/></div>
@@ -223,6 +260,7 @@ export default function WorkMap() {
             <p className="wm-kicker">{selected.label}{selected.status ? ` / ${selected.status}` : ""}</p>
             <Dialog.Title>{selected.title}</Dialog.Title>
             <Dialog.Description>{selected.summary}</Dialog.Description>
+            {selected.origin && <div className="wm-dialog-origin"><OriginMark origin={selected.origin}/><span>Work context: <strong>{origins[selected.origin].name}</strong></span></div>}
             {selected.image && <figure className="wm-dialog-image"><img src={selected.image} alt={selected.imageAlt || ""}/></figure>}
             {selected.steps && <ol className="wm-dialog-steps">{selected.steps.map((step,i)=><li key={step}><span>{i+1}</span>{step}</li>)}</ol>}
             <div className="wm-dialog-details">{selected.detail.map((item,i)=><section key={`${item.heading}-${i}`}><h3>{item.heading}</h3><p>{item.text}</p></section>)}</div>
