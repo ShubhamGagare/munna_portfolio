@@ -28,7 +28,7 @@ export default function WorkNote() {
       <figure className="case-workflow"><figcaption>Workflow overview</figcaption><ol>{note.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol></figure>
       <div className="case-sections">{note.detail.map(([title, paragraph], i) => <section className="case-section" key={title}><h2><span>0{i + 1}</span>{title}</h2><div><p>{paragraph}</p></div></section>)}</div>
       <footer className="case-footer">
-        <Link className="text-link" to="/#current-work" onClick={() => requestAnimationFrame(() => document.getElementById("current-work")?.scrollIntoView())}><ArrowLeft size={16} /> Back to the workbench</Link>
+        <Link className="text-link" to="/#work-map"><ArrowLeft size={16} /> Back to the workbench</Link>
         {note.demo && <a className="text-link" href={note.demo} target="_blank" rel="noopener noreferrer">Open public prototype <ArrowUpRight size={16} /></a>}
       </footer>
     </main>

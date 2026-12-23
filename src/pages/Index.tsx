@@ -20,8 +20,8 @@ export default function Index() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="portfolio-header">
         <div className="page-width header-inner">
-          <a className="wordmark" href="#" aria-label="Shubham Gagare, back to top"><span className="monogram">sg.</span><span className="wordmark-name">Shubham Gagare<span>Engineer & product builder</span></span></a>
-          <nav className="desktop-nav" aria-label="Main navigation"><a href="#recent-work-section">Work</a><a href="#current-work">Now</a><a href="#experience">Experience</a><a href="#certification">Credentials</a><a href="#contact-section">Say hello <ArrowUpRight size={14} /></a></nav>
+          <Link className="wordmark" to="/" aria-label="Shubham Gagare, return to work map"><span className="monogram">sg.</span><span className="wordmark-name">Shubham Gagare<span>Engineer & product builder</span></span></Link>
+          <nav className="desktop-nav" aria-label="Main navigation"><Link to="/">Work map <ArrowUpRight size={14} /></Link><a href="#recent-work-section">Work</a><a href="#current-work">Now</a><a href="#experience">Experience</a><a href="#certification">Credentials</a><a href="#contact-section">Say hello <ArrowUpRight size={14} /></a></nav>
           <ModeSwitch mode={mode} onChange={setMode} />
         </div>
       </header>

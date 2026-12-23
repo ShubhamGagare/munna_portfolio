@@ -12,9 +12,9 @@ export const certification = {
 export const copy = {
   bro: {
     hello: "Hey, I'm Shubham.",
-    hero: "Good ideas deserve",
-    heroAccent: "great execution.",
-    intro: "I turn the messy first idea into software people can use. Full-stack engineering, thoughtful design, and a healthy curiosity for AI.",
+    hero: "Curious by nature.",
+    heroAccent: "Builder by choice.",
+    intro: "I like turning messy ideas into useful software, with code, thoughtful design and AI where it helps.",
     note: "A builder at heart. Chai usually helps.",
     workCta: "See what I've built",
     contactCta: "Let's talk",
@@ -44,9 +44,9 @@ export const copy = {
   },
   munna: {
     hello: "Namaste, Shubham naam hai.",
-    hero: "Idea tumhara.",
-    heroAccent: "Dil se banayenge.",
-    intro: "Pehle insaan ki problem samajhte hain, phir software banate hain. Code, design aur AI — sab ka ilaaj ek achhe product mein.",
+    hero: "Pehle samjho.",
+    heroAccent: "Phir dil se banao.",
+    intro: "Code, design aur AI se asli problems solve karta hoon. Kaam aisa ho jo logon ke kaam aaye, bhai.",
     note: "Thoda code, thodi chai, poora dil.",
     workCta: "Apna kaam dekho",
     contactCta: "Baat karein, bhai?",
@@ -76,9 +76,9 @@ export const copy = {
   },
   professional: {
     hello: "Hello, I'm Shubham Gagare.",
-    hero: "From product thinking",
-    heroAccent: "to working software.",
-    intro: "I combine full-stack engineering, product design, and applied AI to turn complex requirements into useful, well-crafted products.",
+    hero: "I build software",
+    heroAccent: "that works and feels right.",
+    intro: "I bring full-stack engineering, product design and applied AI together to turn complex problems into useful, well-crafted products.",
     note: "Thoughtful design. Practical engineering.",
     workCta: "Explore selected work",
     contactCta: "Get in touch",
